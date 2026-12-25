@@ -409,6 +409,9 @@ func TestGetProjects_Contributors(t *testing.T) {
 	}
 
 	p := projects[0]
+	if want := server.URL + "/smol-ai/developer/graphs/contributors"; p.ContributorURL.String() != want {
+		t.Errorf("ContributorURL = %q, want %q", p.ContributorURL, want)
+	}
 	if len(p.Contributor) != 4 {
 		t.Fatalf("GetProjects returned %d contributors, want 4", len(p.Contributor))
 	}

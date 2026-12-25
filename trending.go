@@ -228,9 +228,7 @@ func (t *Trending) GetProjects(time, language string) ([]Project, error) {
 			stars = 0
 		}
 
-		contributorSelection := s.Find("div.f6 a").Eq(2)
-		contributorPath, exists := contributorSelection.Attr("href")
-		contributorURL := t.appendBaseHostToPath(contributorPath, exists)
+		contributorURL := t.appendBaseHostToPath(address+"/graphs/contributors", exists)
 
 		// Collect contributor
 		var developer []Developer
