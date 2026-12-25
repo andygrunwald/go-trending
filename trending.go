@@ -172,16 +172,10 @@ func (t *Trending) GetProjects(time, language string) ([]Project, error) {
 	}
 
 	// Receive document
-	res, err := t.Client.Get(u.String())
+	doc, err := t.getDocument(u)
 	if err != nil {
 		return projects, err
 	}
-
-	doc, err := goquery.NewDocumentFromReader(res.Body)
-	if err != nil {
-		return projects, err
-	}
-	defer res.Body.Close()
 
 	// Query our information
 	doc.Find(".Box article.Box-row").Each(func(i int, s *goquery.Selection) {
@@ -280,16 +274,10 @@ func (t *Trending) generateLanguages(mainSelector string) ([]Language, error) {
 	}
 
 	// Get document
-	res, err := t.Client.Get(u.String())
+	doc, err := t.getDocument(u)
 	if err != nil {
 		return languages, err
 	}
-
-	doc, err := goquery.NewDocumentFromReader(res.Body)
-	if err != nil {
-		return languages, err
-	}
-	defer res.Body.Close()
 
 	// Query our information
 	doc.Find(mainSelector).Each(func(i int, s *goquery.Selection) {
@@ -338,16 +326,10 @@ func (t *Trending) GetDevelopers(time, language string) ([]Developer, error) {
 	}
 
 	// Get document
-	res, err := t.Client.Get(u.String())
+	doc, err := t.getDocument(u)
 	if err != nil {
 		return developers, err
 	}
-
-	doc, err := goquery.NewDocumentFromReader(res.Body)
-	if err != nil {
-		return developers, err
-	}
-	defer res.Body.Close()
 
 	// Query information
 	doc.Find("main .Box div article[id^=\"pa-\"]").Each(func(i int, s *goquery.Selection) {
@@ -369,6 +351,22 @@ func (t *Trending) GetDevelopers(time, language string) ([]Developer, error) {
 	})
 
 	return developers, nil
+}
+
+// getDocument requests u and parses the response.
+// Every HTTP status other than 200 (like 429, if GitHub limits the requests) is returned as an error.
+func (t *Trending) getDocument(u *url.URL) (*goquery.Document, error) {
+	res, err := t.Client.Get(u.String())
+	if err != nil {
+		return nil, err
+	}
+	defer res.Body.Close()
+
+	if res.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("requesting %s: unexpected HTTP status %s", u, res.Status)
+	}
+
+	return goquery.NewDocumentFromReader(res.Body)
 }
 
 // newDeveloper is a utility function to create a new Developer
