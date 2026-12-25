@@ -32,7 +32,7 @@ Please have a look at the [package documentation](https://pkg.go.dev/github.com/
 ## Examples
 
 A few examples how the API can be used.
-More examples are available in the [GoDoc examples section](https://pkg.go.dev/github.com/andygrunwald/go-trending#readme-examples).
+More examples are available in the [GoDoc examples section](https://pkg.go.dev/github.com/andygrunwald/go-trending#pkg-examples).
 
 ### List trending repositories of today for all languages
 
@@ -79,7 +79,7 @@ import (
 func main() {
 	trend := trending.NewTrending()
 
-	// Show projects of today
+	// Show projects of this week
 	projects, err := trend.GetProjects(trending.TimeWeek, "go")
 	if err != nil {
 		panic(err)
