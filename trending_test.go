@@ -394,6 +394,40 @@ func TestGetProjects_StarsReflectTimeframe(t *testing.T) {
 	}
 }
 
+func TestGetProjects_Contributors(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/trending", func(w http.ResponseWriter, r *http.Request) {
+		website := getContentOfFile("./testdata/github.com_trending.html")
+		fmt.Fprint(w, string(website))
+	})
+
+	projects, err := client.GetProjects(TimeToday, "")
+	if err != nil {
+		t.Fatalf("GetProjects returned error: %v", err)
+	}
+
+	p := projects[0]
+	if want := server.URL + "/smol-ai/developer/graphs/contributors"; p.ContributorURL.String() != want {
+		t.Errorf("ContributorURL = %q, want %q", p.ContributorURL, want)
+	}
+	if len(p.Contributor) != 4 {
+		t.Fatalf("GetProjects returned %d contributors, want 4", len(p.Contributor))
+	}
+
+	c := p.Contributor[0]
+	if c.DisplayName != "sw-yx" {
+		t.Errorf("DisplayName = %q, want %q", c.DisplayName, "sw-yx")
+	}
+	if want := server.URL + "/sw-yx"; c.URL.String() != want {
+		t.Errorf("URL = %q, want %q", c.URL, want)
+	}
+	if c.ID != 6764957 {
+		t.Errorf("ID = %d, want %d", c.ID, 6764957)
+	}
+}
+
 func TestGetProjects_WithoutWhitespaceInName(t *testing.T) {
 	setup()
 	defer teardown()
