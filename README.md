@@ -6,7 +6,7 @@
 
 A package to retrieve [trending repositories](https://github.com/trending) and [developers](https://github.com/trending/developers) from Github written in [Go](https://go.dev/).
 
-[![trending package showcase](./img/go-trending-shrinked.png "trending package showcase")](https://raw.githubusercontent.com/andygrunwald/go-trending/master/img/go-trending-shrinked.png)
+[![trending package showcase](./img/go-trending-shrinked.png "trending package showcase")](https://raw.githubusercontent.com/andygrunwald/go-trending/main/img/go-trending-shrinked.png)
 
 ## Features
 
@@ -22,9 +22,9 @@ It is go gettable
 
     $ go get github.com/andygrunwald/go-trending
 
-or using/updating to the latest master
+or using/updating to the latest main
 
-	$ go get -u github.com/andygrunwald/go-trending@master
+	$ go get -u github.com/andygrunwald/go-trending@main
 
 ## API
 
