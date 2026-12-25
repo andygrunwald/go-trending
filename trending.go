@@ -234,9 +234,11 @@ func (t *Trending) GetProjects(time, language string) ([]Project, error) {
 
 		// Collect contributor
 		var developer []Developer
-		contributorSelection.Find("img").Each(func(j int, devSelection *goquery.Selection) {
-			devName, exists := devSelection.Attr("alt")
-			linkURL := t.appendBaseHostToPath(devName, exists)
+		s.Find("div.f6 a img").Each(func(j int, devSelection *goquery.Selection) {
+			devName := strings.TrimPrefix(devSelection.AttrOr("alt", ""), "@")
+
+			linkHref, exists := devSelection.Parent().Attr("href")
+			linkURL := t.appendBaseHostToPath(linkHref, exists)
 
 			avatar, exists := devSelection.Attr("src")
 			avatarURL := t.buildAvatarURL(avatar, exists)
