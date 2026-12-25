@@ -1,6 +1,7 @@
 # go-trending
 
-[![GoDoc](https://godoc.org/github.com/andygrunwald/go-trending?status.svg)](https://godoc.org/github.com/andygrunwald/go-trending)
+[![Testing](https://github.com/andygrunwald/go-trending/actions/workflows/testing.yml/badge.svg)](https://github.com/andygrunwald/go-trending/actions/workflows/testing.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/andygrunwald/go-trending.svg)](https://pkg.go.dev/github.com/andygrunwald/go-trending)
 [![Go Report Card](https://goreportcard.com/badge/github.com/andygrunwald/go-trending)](https://goreportcard.com/report/github.com/andygrunwald/go-trending)
 
 A package to retrieve [trending repositories](https://github.com/trending) and [developers](https://github.com/trending/developers) from Github written in [Go](https://go.dev/).
