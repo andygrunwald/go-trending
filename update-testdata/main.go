@@ -48,7 +48,7 @@ func main() {
 		defer resp.Body.Close()
 
 		log.Printf("Opening file %s", f)
-		handle, err := os.OpenFile(f, os.O_WRONLY|os.O_CREATE, 0655)
+		handle, err := os.OpenFile(f, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0655)
 		if err != nil {
 			log.Fatalf("%s", err)
 		}
