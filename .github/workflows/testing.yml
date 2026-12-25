@@ -10,7 +10,7 @@ on:
 jobs:
   gofmt:
     name: go fmt (Go ${{ matrix.go }})
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         go: [stable, oldstable]
@@ -27,7 +27,7 @@ jobs:
 
   govet:
     name: go vet (Go ${{ matrix.go }})
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         go: [stable, oldstable]
@@ -43,7 +43,7 @@ jobs:
 
   staticcheck:
     name: staticcheck (Go ${{ matrix.go }})
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         go: [stable, oldstable]
@@ -64,7 +64,7 @@ jobs:
 
   unittesting:
     name: unit testing (Go ${{ matrix.go }})
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         go: [stable, oldstable]
