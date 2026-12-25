@@ -417,3 +417,22 @@ func TestGetProjects_WithoutWhitespaceInName(t *testing.T) {
 		t.Errorf("Project name %s contains whitespace, expected no whitespace in project name.", p.Name)
 	}
 }
+
+func TestHTTPError(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "slow down", http.StatusTooManyRequests)
+	})
+
+	if _, err := client.GetProjects(TimeToday, ""); err == nil {
+		t.Error("GetProjects returned no error for HTTP status 429")
+	}
+	if _, err := client.GetDevelopers(TimeToday, ""); err == nil {
+		t.Error("GetDevelopers returned no error for HTTP status 429")
+	}
+	if _, err := client.GetLanguages(); err == nil {
+		t.Error("GetLanguages returned no error for HTTP status 429")
+	}
+}
