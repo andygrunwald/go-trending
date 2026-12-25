@@ -333,16 +333,15 @@ func (t *Trending) GetDevelopers(time, language string) ([]Developer, error) {
 
 	// Query information
 	doc.Find("main .Box div article[id^=\"pa-\"]").Each(func(i int, s *goquery.Selection) {
-		name := s.Find("h1.h3 a").Text()
-		name = strings.TrimSpace(name)
-		name = strings.Split(name, " ")[0]
-		name = strings.TrimSpace(name)
-
-		fullName := s.Find("p.f4 a").Text()
-		fullName = t.trimBraces(fullName)
-
 		linkHref, exists := s.Find("h1.h3 a").Attr("href")
 		linkURL := t.appendBaseHostToPath(linkHref, exists)
+		name := strings.TrimPrefix(linkHref, "/")
+
+		// Without a real name, GitHub shows the username as headline and omits the line below
+		fullName := ""
+		if s.Find("p.f4 a").Length() > 0 {
+			fullName = strings.TrimSpace(s.Find("h1.h3 a").Text())
+		}
 
 		avatar, exists := s.Find("img.avatar-user").Attr("src")
 		avatarURL := t.buildAvatarURL(avatar, exists)
@@ -378,14 +377,6 @@ func (t *Trending) newDeveloper(name, fullName string, linkURL, avatarURL *url.U
 		URL:         linkURL,
 		Avatar:      avatarURL,
 	}
-}
-
-// trimBraces will remove braces "(" & ")" from the string
-func (t *Trending) trimBraces(text string) string {
-	text = strings.TrimSpace(text)
-	text = strings.TrimLeft(text, "(")
-	text = strings.TrimRight(text, ")")
-	return text
 }
 
 // buildAvatarURL will build a url.URL out of the Avatar URL provided by Github

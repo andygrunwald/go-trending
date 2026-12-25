@@ -149,6 +149,57 @@ func TestGetDevelopers_TodayCorrectContent(t *testing.T) {
 	}
 }
 
+func TestGetDevelopers_Names(t *testing.T) {
+	setup()
+	defer teardown()
+
+	mux.HandleFunc("/trending/developers", func(w http.ResponseWriter, r *http.Request) {
+		website := getContentOfFile("./testdata/github.com_trending_developers.html")
+		fmt.Fprint(w, string(website))
+	})
+
+	developers, err := client.GetDevelopers(TimeToday, "")
+	if err != nil {
+		t.Fatalf("GetDevelopers returned error: %v", err)
+	}
+
+	d := developers[0]
+	if d.DisplayName != "Rich-Harris" {
+		t.Errorf("DisplayName = %q, want %q", d.DisplayName, "Rich-Harris")
+	}
+	if d.FullName != "Rich Harris" {
+		t.Errorf("FullName = %q, want %q", d.FullName, "Rich Harris")
+	}
+}
+
+func TestGetDevelopers_WithoutFullName(t *testing.T) {
+	setup()
+	defer teardown()
+
+	// GitHub shows the username as headline if a developer has no real name
+	mux.HandleFunc("/trending/developers", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `<main><div class="Box"><div><article id="pa-octocat">
+			<h1 class="h3 lh-condensed"><a href="/octocat"> octocat </a></h1>
+		</article></div></div></main>`)
+	})
+
+	developers, err := client.GetDevelopers(TimeToday, "")
+	if err != nil {
+		t.Fatalf("GetDevelopers returned error: %v", err)
+	}
+	if len(developers) != 1 {
+		t.Fatalf("GetDevelopers returned %d developers, want 1", len(developers))
+	}
+
+	d := developers[0]
+	if d.DisplayName != "octocat" {
+		t.Errorf("DisplayName = %q, want %q", d.DisplayName, "octocat")
+	}
+	if d.FullName != "" {
+		t.Errorf("FullName = %q, want it to be empty", d.FullName)
+	}
+}
+
 func TestGetDevelopers_NoContent(t *testing.T) {
 	setup()
 	defer teardown()
